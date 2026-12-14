@@ -42,12 +42,24 @@ export default function Home() {
   useSetPreFooter(freeGuidePreFooter);
 
   useEffect(() => {
-    axios
-      .get("/api/products-homepage")
-      .then(({ data }) => {
+    Promise.all([
+      axios.get("/api/products-homepage"),
+      // Category tabs + their products. If this fails, the section keeps the
+      // products configured on the homepage content.
+      axios
+        .get("/api/home-products")
+        .then(({ data }) => data?.products_type || null)
+        .catch(() => null),
+    ])
+      .then(([{ data }, productTabs]) => {
         setBanner(data?.data?.product_home_banner || null);
         setStats(data?.data?.stats || []);
-        setBestsellingProducts(data?.data?.bestselling_products || null);
+        const bestselling = data?.data?.bestselling_products || null;
+        setBestsellingProducts(
+          bestselling && productTabs?.length
+            ? { ...bestselling, products_type: productTabs }
+            : bestselling
+        );
         const testimonialsSection =
           data?.data?.testimonials_section?.testimonials_section ||
           data?.data?.testimonials_section ||
