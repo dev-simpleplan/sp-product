@@ -100,48 +100,59 @@ export default function HomeBestsellingProducts({ id, data }) {
             />
           </div>
 
-          <div className="home-bestselling-products__viewport">
-            <div
-              className="home-bestselling-products__track"
-              style={{
-                "--home-slide-index": currentSlideIndex,
-                "--home-visible-count": visibleCount,
-              }}
-            >
-              {products.map((product) => (
-                <article className="home-bestselling-card" key={product.id}>
-                  <div className="home-bestselling-card__image">
-                    {product.image && (
-                      <img
-                        src={getImageUrl(product.image)}
-                        alt={product.image.alternativeText || product.title || "Product"}
-                        draggable={false}
-                      />
-                    )}
-                  </div>
-                  <div className="home-bestselling-card__content">
-                    <div className="home-bestselling-card__rating">
-                      <span aria-label="5 out of 5 stars">★</span>
-                      <small>{product.review_count || 4.9}</small>
+          {products.length === 0 ? (
+            <p className="home-bestselling-products__empty">
+              New products are coming to this category soon.
+            </p>
+          ) : (
+            <div className="home-bestselling-products__viewport">
+              <div
+                className="home-bestselling-products__track"
+                style={{
+                  "--home-slide-index": currentSlideIndex,
+                  "--home-visible-count": visibleCount,
+                }}
+              >
+                {products.map((product) => (
+                  <article className="home-bestselling-card" key={product.id}>
+                    <div className="home-bestselling-card__image">
+                      {product.image && (
+                        <img
+                          src={getImageUrl(product.image)}
+                          alt={product.image.alternativeText || product.title || "Product"}
+                          draggable={false}
+                        />
+                      )}
+                      {product.product_tags?.length > 0 && (
+                        <span className="home-bestselling-card__tag">
+                          {product.product_tags.map((tag) => tag.name).join(", ")}
+                        </span>
+                      )}
                     </div>
-                    <h3>{product.title}</h3>
-                    <p>{product.price}</p>
-                    <a href={product.cta_link && product.cta_link !== "#" ? product.cta_link : "#"}>
-                      <span>{product.cta_text || "View Product"}</span>
-                      <span className="home-bestselling-card__arrow arrow-wrap" aria-hidden="true">
-                        <svg className="arrow arrow-1" viewBox="0 0 12 12" fill="none">
-                          <path d="M0.878 11.667 0 10.789 9.539 1.25H3.75V0h7.917v7.917h-1.25V2.128L.878 11.667Z" fill="currentColor" />
-                        </svg>
-                        <svg className="arrow arrow-2" viewBox="0 0 12 12" fill="none">
-                          <path d="M0.878 11.667 0 10.789 9.539 1.25H3.75V0h7.917v7.917h-1.25V2.128L.878 11.667Z" fill="currentColor" />
-                        </svg>
-                      </span>
-                    </a>
-                  </div>
-                </article>
-              ))}
+                    <div className="home-bestselling-card__content">
+                      <div className="home-bestselling-card__rating">
+                        <span aria-label="5 out of 5 stars">★</span>
+                        <small>{product.review_count || 4.9}</small>
+                      </div>
+                      <h3>{product.title}</h3>
+                      <p>{product.price}</p>
+                      <a href={product.cta_link && product.cta_link !== "#" ? product.cta_link : "#"}>
+                        <span>{product.cta_text || "View Product"}</span>
+                        <span className="home-bestselling-card__arrow arrow-wrap" aria-hidden="true">
+                          <svg className="arrow arrow-1" viewBox="0 0 12 12" fill="none">
+                            <path d="M0.878 11.667 0 10.789 9.539 1.25H3.75V0h7.917v7.917h-1.25V2.128L.878 11.667Z" fill="currentColor" />
+                          </svg>
+                          <svg className="arrow arrow-2" viewBox="0 0 12 12" fill="none">
+                            <path d="M0.878 11.667 0 10.789 9.539 1.25H3.75V0h7.917v7.917h-1.25V2.128L.878 11.667Z" fill="currentColor" />
+                          </svg>
+                        </span>
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           {products.length > visibleCount && (
             <div className="home-bestselling-products__controls">

@@ -204,6 +204,11 @@ export default function BestsellingProducts({ id, data }) {
                     draggable={false}
                   />
                 )}
+                {product.product_tags?.length > 0 && (
+                  <span className="bestselling-product-card__tag">
+                    {product.product_tags.map((tag) => tag.name).join(", ")}
+                  </span>
+                )}
               </div>
               <div className="bestselling-product-card__rating">
                 <span aria-label="5 out of 5 stars">★★★★★</span> <small>({product.review_count || 47})</small>
