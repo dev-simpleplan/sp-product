@@ -113,7 +113,7 @@ export default function ProductAbout() {
     <>
       <Wayfinding sections={wayfindingSections} />
       <RightSideLine id="rightLine" />
-      <CompanyBanner id="product-about-hero" data={sections.product_about_banner} loading={loading} />
+      <CompanyBanner id="product-about-hero" data={sections.product_about_banner} loading={loading} fallbackTitle="About SimplePlan Products" />
       <ApproachBranding id="product-about-intro" data={sections.about_product} />
       <ProductStats
         id="product-about-stats"

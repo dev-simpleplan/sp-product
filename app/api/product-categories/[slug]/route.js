@@ -5,16 +5,24 @@ export async function GET(request, { params }) {
   const query = new URLSearchParams({
     "filters[slug][$eq]": slug,
     "populate[product_category_banner][populate][steps][populate]": "*",
-    "populate[our_bestselller][populate][products][populate]": "*",
+    "populate[our_bestselller][populate][select_bestseller_products][populate]": "*",
     "populate[testimonials][populate]": "*",
-    "populate[selling_bundles][populate][bundles][populate]": "*",
     "populate[faq_section][populate]": "*",
     "populate[free_guide][populate]": "*",
   });
 
   try {
-    const response = await fetch(`${STRAPI_URL}?${query}`, { cache: "no-store" });
-    const payload = await response.json().catch(() => null);
+    let response = await fetch(`${STRAPI_URL}?${query}`, { cache: "no-store" });
+    let payload = await response.json().catch(() => null);
+
+    // If the CMS schema changes (a populated field is renamed/removed Strapi
+    // answers 400 "Invalid key ..."), fall back to a plain populate so the
+    // page keeps rendering with whatever data is available.
+    if (response.status === 400) {
+      const fallback = new URLSearchParams({ "filters[slug][$eq]": slug, populate: "*" });
+      response = await fetch(`${STRAPI_URL}?${fallback}`, { cache: "no-store" });
+      payload = await response.json().catch(() => null);
+    }
 
     if (!response.ok) {
       return Response.json(
