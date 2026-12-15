@@ -1,4 +1,4 @@
-const STRAPI_URL = "http://72.61.235.119:1337/api/product-categories";
+import { fetchProductCollection } from "../../../lib/product-collection";
 
 export async function GET(request, { params }) {
   const { slug } = await params;
@@ -37,6 +37,9 @@ export async function GET(request, { params }) {
     }
 
     return Response.json({ data: category });
+
+  try {
+    return await fetchProductCollection("product-categories", "product_categories", slug);
   } catch (error) {
     console.error(`product category route error for "${slug}":`, error);
     return Response.json(

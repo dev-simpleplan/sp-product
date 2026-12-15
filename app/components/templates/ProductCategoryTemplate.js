@@ -12,7 +12,23 @@ import { useSetPreFooter } from "../../context/PreFooterContext";
 import LoadingScreen from "../LoadingScreen";
 import { fetchJsonWithRetry } from "../../lib/fetchWithRetry";
 
-export default function ProductCategoryTemplate({ slug }) {
+// Categories and tags share one Strapi shape, so this template renders both.
+const API_BASE = {
+  category: "/api/product-categories",
+  tag: "/api/product-tags",
+};
+
+// Bestseller products come from Strapi as thumbnail / redirection_link; the
+// card component reads image / cta_link.
+function toCardProduct(product) {
+  return {
+    ...product,
+    image: product.thumbnail,
+    cta_link: product.redirection_link,
+  };
+}
+
+export default function ProductCategoryTemplate({ slug, type = "category" }) {
   const [category, setCategory] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -31,7 +47,7 @@ export default function ProductCategoryTemplate({ slug }) {
     let isCurrentRequest = true;
 
     fetchJsonWithRetry(
-      `/api/product-categories/${encodeURIComponent(slug)}`,
+      `${API_BASE[type]}/${encodeURIComponent(slug)}`,
       {
         attempts: 5,
         cache: "no-store",
@@ -54,7 +70,7 @@ export default function ProductCategoryTemplate({ slug }) {
       isCurrentRequest = false;
       controller.abort();
     };
-  }, [slug]);
+  }, [slug, type]);
 
   useEffect(() => {
     if (!loading) window.dispatchEvent(new Event("app:content-ready"));
@@ -78,33 +94,22 @@ export default function ProductCategoryTemplate({ slug }) {
             category.our_bestselller.select_bestseller_products ||
             category.our_bestselller.products ||
             [],
+          products: (category.our_bestselller.select_bestseller_products || []).map(toCardProduct),
+        }],
+      }
+    : null;
+  const allProducts = category.all_products?.length
+    ? {
+        title: "All Products",
+        products_type: [{
+          id: "all-products",
+          name: "All Products",
+          products: category.all_products.map(toCardProduct),
         }],
       }
     : null;
   const testimonials = category.testimonials?.length
     ? { testimonial_data: category.testimonials }
-    : null;
-  const foundationProducts = bestsellers
-    ? {
-        ...bestsellers,
-        title: "Brand Foundation Playbook",
-        subtitle: "Figure out what you stand for before you build anything." ||
-          category.our_bestselller.foundation_subtitle ||
-          category.our_bestselller.foundation_description ||
-          category.our_bestselller.subtitle ||
-          category.our_bestselller.sub_title,
-      }
-    : null;
-  const growthProducts = bestsellers
-    ? {
-        ...bestsellers,
-        title: "Marketing & Growth",
-        subtitle: "Get attention without wasting budget." ||
-          category.our_bestselller.growth_subtitle ||
-          category.our_bestselller.growth_description ||
-          category.our_bestselller.subtitle ||
-          category.our_bestselller.sub_title,
-      }
     : null;
 
   return (
@@ -113,9 +118,8 @@ export default function ProductCategoryTemplate({ slug }) {
       <RightSideLine id="rightLine" />
       <ProductCategoryBanner id="product-category-hero" data={category.product_category_banner} />
       <BestsellingProducts id="product-category-bestsellers" data={bestsellers} />
-      <BestsellingProducts id="product-category-foundation" data={foundationProducts} />
+      <BestsellingProducts id="product-category-all-products" data={allProducts} />
       <SellingBundles id="product-category-bundles" data={category.selling_bundles} />
-      <BestsellingProducts id="product-category-growth" data={growthProducts} />
       <TestimonialSection
         id="product-category-testimonials"
         data={testimonials}
