@@ -61,12 +61,12 @@ export default function BrandStrategyProduct({ id, data }) {
                 <span>{data.cart_text || "View Product"}</span>
                 <Arrow />
               </a>
-              <a
+              {/* <a
                 href={data.cta_link && data.cta_link !== "#" ? data.cta_link : "#"}
                 className="brand-strategy-product__details-link"
               >
                 <span>{data.cta_text || "View more details"}</span>
-              </a>
+              </a> */}
             </div>
           </div>
         </div>
