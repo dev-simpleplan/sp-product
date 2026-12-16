@@ -90,6 +90,10 @@ export default function ProductCategoryTemplate({ slug, type = "category" }) {
         products_type: [{
           id: category.our_bestselller.id,
           name: category.our_bestselller.title,
+          products:
+            category.our_bestselller.select_bestseller_products ||
+            category.our_bestselller.products ||
+            [],
           products: (category.our_bestselller.select_bestseller_products || []).map(toCardProduct),
         }],
       }

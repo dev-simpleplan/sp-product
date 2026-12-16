@@ -31,7 +31,7 @@ function getVideoFileUrl(url) {
   return getImageUrl({ url });
 }
 
-export default function CompanyBanner({ id, data, loading }) {
+export default function CompanyBanner({ id, data, loading, fallbackTitle = "SimplePlan Media" }) {
   const title = data?.title;
   const subtitle = data?.subtitle;
 
@@ -115,6 +115,7 @@ export default function CompanyBanner({ id, data, loading }) {
 
   return (
     <section className="company-banner" id={id}>
+      <h1 className="sr-only">{title || fallbackTitle}</h1>
       <div className="banner-reveal">
         <div ref={topPanel} className="reveal-panel reveal-top" />
         <div ref={bottomPanel} className="reveal-panel reveal-bottom" />
