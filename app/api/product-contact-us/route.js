@@ -1,3 +1,4 @@
+import { PUBLIC_API_CACHE } from "../../lib/cache-headers";
 const PRODUCT_CONTACT_API =
   "http://72.61.235.119:1337/api/product-contact-us?populate[contact_form_section][populate]=*&populate[simple_connection][populate][steps][populate]=*&populate[find_us][populate]=*&populate[pre_footer][populate]=*";
 
@@ -13,7 +14,7 @@ export async function GET() {
       );
     }
 
-    return Response.json(payload);
+    return Response.json(payload, { headers: PUBLIC_API_CACHE });
   } catch (error) {
     console.error("product contact route error:", error);
     return Response.json(

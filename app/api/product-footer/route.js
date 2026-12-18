@@ -1,3 +1,4 @@
+import { PUBLIC_API_CACHE } from "../../lib/cache-headers";
 // app/api/product-footer/route.js
 
 export async function GET() {
@@ -22,7 +23,7 @@ export async function GET() {
     }
 
     const data = await res.json();
-    return Response.json(data);
+    return Response.json(data, { headers: PUBLIC_API_CACHE });
   } catch (error) {
     console.error("product-footer route error:", error);
     return Response.json({ error: "Internal server error" }, { status: 500 });

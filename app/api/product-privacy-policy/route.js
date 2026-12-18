@@ -1,3 +1,4 @@
+import { PUBLIC_API_CACHE } from "../../lib/cache-headers";
 const PRODUCT_PRIVACY_API =
   "http://72.61.235.119:1337/api/product-privacy-policy?populate[privacy_policy_content][populate]=*&populate[pre_footer][populate]=*";
 
@@ -13,7 +14,7 @@ export async function GET() {
       );
     }
 
-    return Response.json(payload);
+    return Response.json(payload, { headers: PUBLIC_API_CACHE });
   } catch (error) {
     console.error("product privacy policy route error:", error);
     return Response.json(
