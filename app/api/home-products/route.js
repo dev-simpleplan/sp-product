@@ -1,3 +1,4 @@
+import { PUBLIC_API_CACHE } from "../../lib/cache-headers";
 // Product tabs for the homepage: the tabs are the product categories, and
 // each tab lists the products (with their tags) that belong to that category.
 const STRAPI_API = "http://72.61.235.119:1337/api";
@@ -38,7 +39,7 @@ export async function GET() {
         .map(toCardProduct),
     }));
 
-    return Response.json({ products_type: productsType });
+    return Response.json({ products_type: productsType }, { headers: PUBLIC_API_CACHE });
   } catch (error) {
     console.error("home products route error:", error);
     return Response.json({ error: "Unable to load home products." }, { status: 500 });

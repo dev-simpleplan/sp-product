@@ -1,3 +1,4 @@
+import { PUBLIC_API_CACHE } from "./cache-headers";
 // Server-side loader shared by the category and tag API routes — both Strapi
 // collections have the same shape (banner, bestsellers, testimonials, FAQ,
 // free guide), so the page template can render either one.
@@ -52,5 +53,5 @@ export async function fetchProductCollection(endpoint, filterKey, slug) {
     return Response.json({ error: "Not found." }, { status: 404 });
   }
 
-  return Response.json({ data: { ...entry, all_products: allProducts } });
+  return Response.json({ data: { ...entry, all_products: allProducts } }, { headers: PUBLIC_API_CACHE });
 }
