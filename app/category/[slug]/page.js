@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import ProductCategoryTemplate from "../../components/templates/ProductCategoryTemplate";
+import { getSeoMetadata } from "../../lib/seo";
 
 export const dynamicParams = true;
 
@@ -23,7 +24,7 @@ async function categoryExists(slug) {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  return { title: `${slug.replaceAll("-", " ")} — sp-products` };
+  return getSeoMetadata("product-categories", { slug, fallback: { title: `${slug.replaceAll("-", " ")} — sp-products` } });
 }
 
 export default async function ProductCategoryPage({ params }) {

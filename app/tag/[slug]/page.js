@@ -1,10 +1,11 @@
 import ProductCategoryTemplate from "../../components/templates/ProductCategoryTemplate";
+import { getSeoMetadata } from "../../lib/seo";
 
 export const dynamicParams = true;
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  return { title: `${slug.replaceAll("-", " ")} — sp-products` };
+  return getSeoMetadata("product-tags", { slug, fallback: { title: `${slug.replaceAll("-", " ")} — sp-products` } });
 }
 
 export default async function ProductTagPage({ params }) {

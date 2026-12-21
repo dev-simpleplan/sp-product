@@ -1,6 +1,6 @@
 import { PUBLIC_API_CACHE } from "../../lib/cache-headers";
 const PRODUCT_ABOUT_US_API =
-  "http://72.61.235.119:1337/api/product-about-us?populate[product_about_banner][populate]=*&populate[about_product][populate]=*&populate[how_created_products][populate]=*&populate[our_products_cover][populate][deliverables][populate]=*&populate[build_real_products][populate]=*&populate[trusted_brands][populate]=*&populate[pre_footer][populate]=*";
+  "http://72.61.235.119:1337/api/product-about-us?populate[product_about_banner][populate]=*&populate[about_product][populate]=*&populate[how_created_products][populate]=*&populate[our_products_cover][populate][deliverables][populate]=*&populate[build_real_products][populate]=*&populate[trusted_brands][populate]=*&populate[pre_footer][populate]=*&populate[seo_details][populate]=*";
 
 export async function GET() {
   try {
