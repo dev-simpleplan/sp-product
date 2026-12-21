@@ -1,6 +1,6 @@
 import { PUBLIC_API_CACHE } from "../../lib/cache-headers";
 const SHOP_API =
-  "http://72.61.235.119:1337/api/shop?populate[shop_banner][populate]=*&populate[free_guide][populate]=*";
+  "http://72.61.235.119:1337/api/shop?populate[shop_banner][populate]=*&populate[free_guide][populate]=*&populate[seo_details][populate]=*";
 
 export async function GET() {
   try {

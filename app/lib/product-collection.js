@@ -33,6 +33,7 @@ export async function fetchProductCollection(endpoint, filterKey, slug) {
     "populate[testimonials][populate]": "*",
     "populate[faq_section][populate]": "*",
     "populate[free_guide][populate]": "*",
+    "populate[seo_details][populate]": "*",
   });
 
   const [response, allProducts] = await Promise.all([

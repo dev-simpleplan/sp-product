@@ -1,5 +1,5 @@
 import { PUBLIC_API_CACHE } from "../../lib/cache-headers";
-const CATEGORIES_API = "http://72.61.235.119:1337/api/product-categories";
+const CATEGORIES_API = "http://72.61.235.119:1337/api/product-categories?populate[seo_details][populate]=*";
 
 export async function GET() {
   try {
